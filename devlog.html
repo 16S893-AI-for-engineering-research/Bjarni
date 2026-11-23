@@ -56,9 +56,7 @@
                                                                                             
          <!-- Log ordering: entries start with oldest date and end with latest date -->     
          <p style="color:var(--muted); font-size:0.85rem; margin-bottom:28px;">             
-           Note: new dates are appended to the <strong>end</strong> of this list (oldest →  
- newest) — not                                                                              
-           inserted chronologically within it.                                              
+           Note: new notes are placed alongside the corresponding dates.
          </p>                                                                               
                                                                                             
          <div class="log-entry reveal">                                                     
@@ -487,6 +485,20 @@
          </div>
 
          <div class="log-entry reveal">
+           <div class="log-date">14 Oct 2026 &middot; Recreating hydraulic impedance figures</div>
+           <div class="entry-grid">
+             <div class="agent-col">
+               <div class="log-section-label" style="font-weight:700; color:var(--muted); font-size:0.9rem; margin-bottom:6px;">Agent log</div>
+               <p>&nbsp;</p>
+             </div>
+             <div class="notes-col">
+               <div class="log-section-label" style="font-weight:700; color:var(--muted); font-size:0.9rem; margin-bottom:6px;">My notes</div>
+               <p style="color:var(--muted);">Recreated the hydraulic impedance figures from paper ABC. Several iterations were needed to help the agent interpret the values in Table X in the context of the modelling assumptions. Used Sonnet 5.5; the total cost was $7.00.</p>
+             </div>
+           </div>
+         </div>
+
+         <div class="log-entry reveal">
            <div class="log-date">14–18 Oct 2026 &middot; Carbon-fibre fuel tank capability</div>
            <div class="entry-grid">
              <div class="agent-col">
@@ -556,6 +568,112 @@
                  <li>Used the <code>walkthrough</code> to investigate whether TASOPT’s airfoil dataset was limiting the TBW benefits, since the model was operating outside the dataset’s bounds. Prompts that made comparisons visible were useful. For example, I had not realised that, according to the walkthrough, TASOPT’s airfoil dataset is capped at Mach 0.8.</li>
                  <li>My core contribution is developing new engineering models on top of TASOPT to enable design-space analysis of aircraft performance across fuels and configurations. These engineering models are therefore a core contribution. My emphasis should be less on line-by-line code changes and more on verification and validation (V&amp;V) of model outputs. Find papers that enable benchmarking and show whether standalone models agree within a few percent of published values under similar assumptions.</li>
                </ul>
+             </div>
+           </div>
+         </div>
+
+         <div class="log-entry reveal">
+           <div class="log-date">3 Nov 2026 &middot; AI model cost comparison and folding-wingtip derivation</div>
+           <div class="entry-grid">
+             <div class="agent-col">
+               <div class="log-section-label" style="font-weight:700; color:var(--muted); font-size:0.9rem; margin-bottom:6px;">Agent log</div>
+               <p>&nbsp;</p>
+             </div>
+             <div class="notes-col">
+               <div class="log-section-label" style="font-weight:700; color:var(--muted); font-size:0.9rem; margin-bottom:6px;">My notes</div>
+               <p style="color:var(--muted);">Tasked an AI agent with reviewing Parley’s AI model pricing and comparing intelligence scores against cost per token, using a commonly used intelligence benchmark. Overall, the cheaper, lower-scoring models offered the best value. Haiku 5.5 and Opus 5.5 were on the Pareto frontier; Sonnet 5.5 was narrowly beaten by one of OpenAI’s models. Haiku was only on the frontier below 100k tokens, beyond which its cost increased fivefold.</p>
+               <p style="color:var(--muted);">Based on online reviews, my impression is that Anthropic’s training focuses more on coding and interfacing with software APIs, whereas OpenAI is aiming for broader capabilities. OpenAI’s models may therefore be better suited to reviewing text and other day-to-day tasks.</p>
+               <p style="color:var(--muted);">Separately, had two agents work in parallel to derive a constant from an integral for a structural result in the folding-wingtip model. The original derivation turned out to be correct, despite my best efforts to find a mistake.</p>
+             </div>
+           </div>
+         </div>
+
+         <div class="log-entry reveal">
+           <div class="log-date">5 Nov 2026 &middot; Structured prompts, unit tests, and subagent workflow</div>
+           <div class="entry-grid">
+             <div class="agent-col">
+               <div class="log-section-label" style="font-weight:700; color:var(--muted); font-size:0.9rem; margin-bottom:6px;">Agent log</div>
+               <p>&nbsp;</p>
+             </div>
+             <div class="notes-col">
+               <div class="log-section-label" style="font-weight:700; color:var(--muted); font-size:0.9rem; margin-bottom:6px;">My notes</div>
+               <p style="color:var(--muted);">Starting to see a few shortcomings in the structured prompt I have been using to assign specific tasks. Agents writing unit tests tend to push the codebase towards subfunctions for minor calculations, even when a function is called only once and contains a single line of code. Often, this amounts to rewriting existing code to make it a little easier for an outsider to read.</p>
+               <p style="color:var(--muted);">An agent recently claimed that running some code would take a few hours, when it should take around five minutes. It turned out that agents were starting a fresh Julia session each time they wanted to run code, requiring TASOPT to compile again each time—a 40–60-second overhead.</p>
+               <p style="color:var(--muted);">The guidelines for starting subagents also need a better structure:</p>
+               <ul style="color:var(--muted); padding-left:1.2rem; margin:0;">
+                 <li>Plan which tasks can run in parallel rather than running everything sequentially.</li>
+                 <li>Give parallel subagent sessions descriptive names instead of using Pi’s defaults.</li>
+                 <li>Have each subagent initialise one Julia session when it first needs to run code and keep it open until its work is complete.</li>
+                 <li>Tell subagents about their one-hour time limit so they return results before it expires rather than timing out without providing any.</li>
+               </ul>
+               <p style="color:var(--muted); margin-top:12px;">I have a strong preference for working with AI agents that prompt me with a few questions for each planned task, letting me decide on details such as functionality, naming, and approach.</p>
+             </div>
+           </div>
+         </div>
+
+         <div class="log-entry reveal">
+           <div class="log-date">10 Nov 2026 &middot; TBW scope, modelling assumptions, and parallel development</div>
+           <div class="entry-grid">
+             <div class="agent-col">
+               <div class="log-section-label" style="font-weight:700; color:var(--muted); font-size:0.9rem; margin-bottom:6px;">Agent log</div>
+               <p>&nbsp;</p>
+             </div>
+             <div class="notes-col">
+               <div class="log-section-label" style="font-weight:700; color:var(--muted); font-size:0.9rem; margin-bottom:6px;">My notes</div>
+               <p style="color:var(--muted);">Trying to get the TBW model over the finish line before my monthly budget runs out. Many action items emerged during implementation, including questions where I lack the background to argue from first principles for the right course of action. Tackling them one by one has taken a long time.</p>
+               <p style="color:var(--muted);">Several times, I have stepped back and asked why a particular option was selected, or why an oversimplification was introduced instead of using TASOPT’s existing structural or aerodynamic methods. These implementation details were not covered by the TBW action plan, so I only discovered them after the code was written and the results looked off. For example, the truss was assumed to be solid metal, which may have been reasonable for its original intended role in TASOPT—think aircraft from the 1940s or earlier. Separately, the truss drag calculation did not use TASOPT’s built-in airfoil database. I keep asking myself: why not?</p>
+               <p style="color:var(--muted);">In retrospect, the TBW task may be equivalent to a very ambitious master’s thesis. It was too large a task for the AI agents currently available to us. Since this is intended to be core code for my thesis, I will need to derive every equation by hand if I use it. Valid questions also remain, such as how TASOPT handles a transonic shock wave sitting on top of the truss and interfering with the main wing.</p>
+               <p style="color:var(--muted);">Another lesson: using different terminal colours for different worktree and branch sessions has been very useful for keeping parallel development tracks separate.</p>
+             </div>
+           </div>
+         </div>
+
+         <div class="log-entry reveal">
+           <div class="log-date">14 Nov 2026 &middot; TBW budget limit and thesis relevance</div>
+           <div class="entry-grid">
+             <div class="agent-col">
+               <div class="log-section-label" style="font-weight:700; color:var(--muted); font-size:0.9rem; margin-bottom:6px;">Agent log</div>
+               <p>&nbsp;</p>
+             </div>
+             <div class="notes-col">
+               <div class="log-section-label" style="font-weight:700; color:var(--muted); font-size:0.9rem; margin-bottom:6px;">My notes</div>
+               <p style="color:var(--muted);">Ran out of budget before finishing the TBW model; a couple of minor action items remain. Realising that the model may not carry forward into my thesis. Early results do not show a net PFEI benefit for a TBW, and using it would require significant additional work to demonstrate that it is correct.</p>
+             </div>
+           </div>
+         </div>
+
+         <div class="log-entry reveal">
+           <div class="log-date">19 Nov 2026 &middot; TBW cleanup, fork migration, and folding wingtips</div>
+           <div class="entry-grid">
+             <div class="agent-col">
+               <div class="log-section-label" style="font-weight:700; color:var(--muted); font-size:0.9rem; margin-bottom:6px;">Agent log</div>
+               <p>&nbsp;</p>
+             </div>
+             <div class="notes-col">
+               <div class="log-section-label" style="font-weight:700; color:var(--muted); font-size:0.9rem; margin-bottom:6px;">My notes</div>
+               <p style="color:var(--muted);">Been cleaning up the TBW model, removing development-only explorations from the branch, clarifying a few obscure parameter names, and adjusting some default and baseline assumptions. Started moving pull requests from the MIT-LAE fork to the bjarni177 fork, which I control and will use as the basis for my thesis. Merging several branches went well because they covered different parts of the codebase.</p>
+               <p style="color:var(--muted);">A folding-wingtip model was introduced in November. It was a simple modification compared with the TBW, and development went smoothly thanks to the pipeline established along the way. A few minor details still need my attention: engineering decisions about the physical layout of the folding mechanism and finding literature or real-world values for hinge weight in terms of moment per kilogram.</p>
+             </div>
+           </div>
+         </div>
+
+         <div class="log-entry reveal">
+           <div class="log-date">23 Nov 2026 &middot; Remaining semester tasks</div>
+           <div class="entry-grid">
+             <div class="agent-col">
+               <div class="log-section-label" style="font-weight:700; color:var(--muted); font-size:0.9rem; margin-bottom:6px;">Agent log</div>
+               <p>&nbsp;</p>
+             </div>
+             <div class="notes-col">
+               <div class="log-section-label" style="font-weight:700; color:var(--muted); font-size:0.9rem; margin-bottom:6px;">My notes</div>
+               <p style="color:var(--muted);">Remaining action items for the semester while I still have access to Parley:</p>
+               <ul style="color:var(--muted); padding-left:1.2rem; margin:0;">
+                 <li>Build an optimisation function that lets TASOPT fine-tune all available parameters within sensible bounds, with penalty functions when values exceed those bounds.</li>
+                 <li>Build a function to create <code>.toml</code> files tailored to different fuels, architectures, and design missions.</li>
+                 <li>Create a pipeline for running TASOPT.jl on MIT’s Engaging server.</li>
+               </ul>
+               <p style="color:var(--muted);">The remaining tasks require me to sit down for hours or days to review text and literature and resolve specific modelling questions.</p>
+               <p style="color:var(--muted);">Found several of Anthropic’s official agent skills for building websites and slide decks. With these skills installed, pi can now produce a complete slide deck from start to finish.</p>
              </div>
            </div>
          </div>
